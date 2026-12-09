@@ -1,10 +1,12 @@
 # Axon
 
-npm: `[axon-llmrouter](https://www.npmjs.com/package/axon-llmrouter)`
+npm: [axon-llmrouter](https://www.npmjs.com/package/axon-llmrouter)
 
 Axon is a TypeScript SDK that runs in-process and **picks a model for each prompt**. Configuration defines three tiers: expensive/capable (**Frontier**), mid (**Balanced**), and cheap/fast (**Fast**). Call `infer()` and Axon routes simple work away from Frontier.
 
 Axon does not host models. API keys are supplied by the integrating application (OpenAI, Anthropic, Gemini, any OpenAI-compatible endpoint, or TypeSafe for a Jev Judge).
+
+**Axon matched the expected tier on 74.31% of benchmark prompts (162/218).** With `gpt-5.4-mini` as Judge, the revised system prompt matched 10 more expected tiers on the same reviewed benchmark, up from 69.72%. [Full evaluation report](https://github.com/imayushsawant/Axon/blob/main/eval_fresh_report.md)
 
 ## How it decides
 
@@ -88,6 +90,18 @@ its API still reports output tokens, whose price is zero. See the
 [pricing](https://help.typesafe.ai/articles/5187202169-how-much-does-jev-cost).
 
 `classify(prompt)` runs Gate + Judge only (no completion on the allocated tier). It returns `allocatedTier`, `source` (`gate` | `judge` | `judge_failed`), and Judge axes when the Judge succeeded.
+
+## Routing benchmark
+
+The full benchmark compares each route with the expected tier in the reviewed labels. The best run used the revised Judge system prompt and completed with zero classification errors and zero fallbacks.
+
+| Decision source | Tier match |
+| --- | ---: |
+| **Overall** | **74.31% (162/218)** |
+| Gate | 100% (12/12) |
+| LLM Judge | 72.82% (150/206) |
+
+On the pruned benchmark, which removes repeated prompts and redundant guidance, the revised prompt matched 72.22% (104/144) overall versus 72.92% (105/144) for the original. [Run matrix and rubric scores](https://github.com/imayushsawant/Axon/blob/main/eval_fresh_report.md)
 
 ## Eval
 
@@ -221,7 +235,3 @@ await axon.health({ live: true }); // real API calls to the three tiers; costs m
 ```
 
 Default health checks empty keys and missing `baseURL`, plus failures already seen during `infer()`. The constructor does not ping the network.
-
-## Status
-
-On the reviewed routing benchmark, Axon matched the expected tier on **162 of 218 prompts (74.31%)** using `gpt-5.4-mini` as the Judge. Use the eval harness in `eval/` to measure routing quality on your workload. [Full evaluation report](https://github.com/imayushsawant/Axon/blob/main/eval_fresh_report.md)

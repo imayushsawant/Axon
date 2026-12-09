@@ -8,6 +8,22 @@ Axon uses a Gate and Judge system.
 1. Gate: Uses cheap heuristics to check if a prompt is trivial. If it is, it routes it to the Fast tier.
 2. Judge: If the Gate fails, the developer-selected LLM or Jev backend rates the prompt on four axes. Axon's lookup table routes it to Frontier, Balanced, or Fast.
 
+## Routing benchmark
+
+Axon's best run matched the expected tier on **162 of 218 prompts (74.31%)** using the revised rubric and `gpt-5.4-mini` as Judge. The run used reviewed reference labels and completed with zero classification errors and zero fallbacks.
+
+| Metric | Matches | Rate |
+| --- | ---: | ---: |
+| Overall tier match | 162/218 | 74.31% |
+| Gate tier match | 12/12 | 100% |
+| Judge tier match | 150/206 | 72.82% |
+| Blast radius agreement | 168/206 | 81.55% |
+| Irreversibility agreement | 203/206 | 98.54% |
+| Reasoning depth agreement | 120/206 | 58.25% |
+| Ambiguity agreement | 151/206 | 73.30% |
+
+Overall tier match pools the Gate and Judge decisions. Each rubric score measures exact agreement on the 206 Judge decisions. On the same full reviewed set, the original rubric matched 69.72% (152/218) of tiers and 67.96% (140/206) of depth labels. [Full run matrix and reproduction steps](eval_fresh_report.md)
+
 ## Installation
 
 ```bash

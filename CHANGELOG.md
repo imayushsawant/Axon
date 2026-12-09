@@ -4,8 +4,10 @@
 
 - Rate reasoning depth by the decisions and dependencies in the requested work.
 - Review the reference labels for the full routing benchmark. With the revised
-  prompt and `gpt-5.4-mini`, Axon matched the expected tier on 162 of 218
-  prompts (74.31%). The Gate matched 12/12 and the Judge matched 150/206.
+  prompt and `gpt-5.4-mini`, Axon matched the expected tier on **162 of 218
+  prompts (74.31%)**, up from 152 of 218 (69.72%) with the original prompt on
+  the same reviewed labels. The Gate matched 12/12, the Judge matched 150/206,
+  and the run completed with zero classification errors and zero fallbacks.
   See the [evaluation report](eval_fresh_report.md) for the full comparison.
 
 ## 0.2.0
