@@ -1,5 +1,13 @@
 # Changelog
 
+## 0.2.1
+
+- Rate reasoning depth by the decisions and dependencies in the requested work.
+- Review the reference labels for the full routing benchmark. With the revised
+  prompt and `gpt-5.4-mini`, Axon matched the expected tier on 162 of 218
+  prompts (74.31%). The Gate matched 12/12 and the Judge matched 150/206.
+  See the [evaluation report](eval_fresh_report.md) for the full comparison.
+
 ## 0.2.0
 
 - Add Jev as an optional Judge backend alongside LLM Judges, selected with

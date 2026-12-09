@@ -15,7 +15,7 @@ function bands(heading: string): Record<string, string> {
 
 const questions = {
   blastRadius: {
-    type: "choice", instructions: `${section("Blast Radius")}\n${section("Calibration & Tie-Break Rule")}`,
+    type: "choice", instructions: section("Blast Radius"),
     criteria: bands("Blast Radius"),
   },
   irreversible: {
@@ -23,7 +23,7 @@ const questions = {
     criteria: { true: "Wrong output could cause real-world harm code changes alone cannot undo.", false: "Effects are confined to reviewable code or text a developer can revert or discard." },
   },
   reasoningDepth: {
-    type: "choice", instructions: `${section("Reasoning Depth")}\n${section("Calibration & Tie-Break Rule")}`,
+    type: "choice", instructions: section("Reasoning Depth"),
     criteria: bands("Reasoning Depth"),
   },
   ambiguity: {

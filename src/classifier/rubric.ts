@@ -52,9 +52,6 @@ Return ONLY a JSON object with exactly these keys:
 - "reasoningDepth": "Low" | "Medium" | "High"
 - "ambiguity": "Clear" | "Unclear"
 
-## Calibration & Tie-Break Rule
-When uncertain between two adjacent bands (Low vs Medium, or Medium vs High) for either Blast Radius or Reasoning Depth, always default to the higher band.
-
 ## Blast Radius
 Judged by how far incorrect output would propagate through downstream behavior, not by how many files or modules are structurally touched.
 
@@ -64,6 +61,8 @@ Judged by how far incorrect output would propagate through downstream behavior, 
 
 Scope Rule: Unbounded scope language ("entire", "all", "every", "throughout", "system-wide", "globally", "across the codebase") defaults to High blast radius unless the prompt itself explicitly scopes the impact narrowly to an isolated, non-critical component.
 
+When uncertain between two adjacent blast radius bands, default to the higher band.
+
 ## Irreversibility
 true if a wrong response could cause real-world harm that code changes alone can't undo: destructive data loss, financial transactions, irrevocable external actions (sent messages, published content, revoked access), or security/auth changes.
 false if effects are confined to reviewable code or text a developer can revert or discard.
@@ -72,16 +71,17 @@ This is a veto axis for later routing, but you still must rate the other three a
 Judge worst-case potential. You cannot assume a human will review the output unless the provided context explicitly says the result is shown for review and not auto-executed. If that is not stated, treat irreversible actions as irreversible.
 
 ## Reasoning Depth
-Independent of how risky or reversible the task is. Count interdependent steps or sequential thinking required to complete the task correctly.
+Rate the reasoning needed to complete the current request correctly. Use the conversation and code to identify decisions the task requires, including dependencies implicit in a short request. Standing instructions and preferences supply constraints. If the user only supplies guidance for future work, rate the immediate depth Low. Record uncertainty about what the user wants under ambiguity.
 
-- Low: Single, self-contained action. One step. No following or multiple steps.
-- Medium: Multiple steps where later steps depend on earlier ones, but the whole thing stays in one logical block and does not span different sections of the system. Example: add a new validation rule to an existing Zod schema, checking it does not conflict with existing rules.
-- High: Many interdependent steps, or steps that require significant context before starting. Often spans how multiple pieces interact, not a checklist. Changes in a later step depend on decisions in an earlier step. Example: designing a JWT token-sharing flow between two servers — timing, security, what each server must know, and how failure states cascade.
+- Low: A known procedure or direct transformation suffices. It may involve several mechanical steps, files, or checks.
+- Medium: A bounded task requires a substantive decision within one problem or workflow. A diagnosis, intermediate result, or trade-off determines how to proceed.
+- High: Correctness requires resolving several interdependent decisions, reasoning about interacting constraints across components, or constructing a difficult proof or synthesis.
 
-Few-Shot Examples for Reasoning Depth:
-- Prompt: "Write API Docs in a Readme file" -> Medium (writing documentation requires structuring multiple endpoints, documenting parameters, error responses, request/response formats, and markdown hierarchy; multiple interdependent steps within one document).
-- Prompt: "make the just the docs theme light blue instead of lilac and add a link to the nav menu that points to the docs at https://nielstron.github.io/langlib/api/Langlib.html" -> Medium (multi-step UI task combining theme color variable overrides with navigation structure modification).
-- Prompt: "Write a JavaScript function that takes in a string and returns an object with each character of the string as a key, and the number of times that character appears in the string as the value." -> Medium (algorithmic task requiring loop traversal, accumulator map state management, and formatted return structure).
+Choose the highest band supported by the task. At a boundary, identify the decision or dependency that justifies the higher band. Prompt length, risk, and the number of requested edits carry no independent weight for depth.
+
+- Running the existing checks and listing failures is Low. Diagnosing an intermittent failure in one test is Medium because the observed failure determines the fix.
+- Finding a polynomial's critical points by standard differentiation is Low. Proving strict containment of two language classes is High when it requires an inclusion argument and a separating witness.
+- Choosing a bounded retry policy for one client is Medium. Designing recovery across a client and worker is High when timeouts, duplicate deliveries, and partial commits must all preserve one logical operation.
 
 ## Ambiguity
 Given the prompt AND any conversation, code, or metadata provided:
