@@ -1,6 +1,6 @@
 {
   "name": "axon-llmrouter",
-  "version": "0.2.0",
+  "version": "0.2.1",
   "description": "SDK-based multi-tier LLM router (Frontier, Balanced, Fast) with Gate + Judge inference.",
   "main": "./dist/index.cjs",
   "module": "./dist/index.js",

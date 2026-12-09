@@ -224,4 +224,4 @@ Default health checks empty keys and missing `baseURL`, plus failures already se
 
 ## Status
 
-v0.1.1 on npm. Use the eval harness in `eval/` against a labeled CSV to measure routing quality.
+On the reviewed routing benchmark, Axon matched the expected tier on **162 of 218 prompts (74.31%)** using `gpt-5.4-mini` as the Judge. Use the eval harness in `eval/` to measure routing quality on your workload. [Full evaluation report](https://github.com/imayushsawant/Axon/blob/main/eval_fresh_report.md)
